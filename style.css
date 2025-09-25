@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+body {
+    background-color: #f0f0f0;
+    font-family: 'Playfair Display', serif;
+    color: #333;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+.apology-text {
+    margin-bottom: 30px;
+}
+
+.apology-text h1 {
+    font-size: 3rem;
+    color: #5d5d5d;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.apology-text p {
+    font-size: 1.5rem;
+    color: #777;
+}
+
+.carousel {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transform-style: preserve-3d;
+    animation: rotateCarousel 20s infinite linear;
+    perspective: 1000px;
+}
+
+.image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+}
+
+.image-wrapper:nth-child(1) {
+    transform: rotateY(0deg) translateZ(350px);
+}
+.image-wrapper:nth-child(2) {
+    transform: rotateY(90deg) translateZ(350px);
+}
+.image-wrapper:nth-child(3) {
+    transform: rotateY(180deg) translateZ(350px);
+}
+.image-wrapper:nth-child(4) {
+    transform: rotateY(270deg) translateZ(350px);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    filter: grayscale(50%) brightness(1.1);
+    transition: transform 0.5s ease-in-out;
+}
+
+.image-wrapper img:hover {
+    transform: scale(1.05);
+    filter: grayscale(0%) brightness(1.2);
+}
+
+@keyframes rotateCarousel {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
